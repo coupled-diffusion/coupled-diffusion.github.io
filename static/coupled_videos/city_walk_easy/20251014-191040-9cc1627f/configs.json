@@ -1,0 +1,56 @@
+{
+    "input_video": null,
+    "input_image": null,
+    "input_control_video": null,
+    "input_control_video_mask": null,
+    "input_control_image": null,
+    "prompt": "A man walking down a busy city street at sunset, cinematic lighting, handheld camera",
+    "control_prompt": null,
+    "fused_prompt": null,
+    "height": 480,
+    "width": 832,
+    "num_frames": 81,
+    "frame_skip": 1,
+    "invertion_num_inference_steps": 100,
+    "invertion_rel_stepsize": 0.21,
+    "invertion_gamma": 0,
+    "invertion_guidance_scale": 1.0,
+    "invertion_num_langevin_steps": 0,
+    "invertion_langevin_rel_stepsize": 0.2,
+    "num_inference_steps": 100,
+    "sde_rel_stepsize": 0,
+    "sde_rel_step_strategy": "legacy",
+    "rel_stepsize": 0,
+    "num_langevin_steps": 1,
+    "num_langevin_smc_particles": 0,
+    "num_smc_particles": 0,
+    "mask_strategy": [
+        [
+            [],
+            1.01
+        ]
+    ],
+    "expert_mixture_strategy": [
+        [
+            "default",
+            1.01
+        ]
+    ],
+    "langevin_expert_mixture_strategy": [
+        [
+            "default",
+            1.01
+        ]
+    ],
+    "langevin_step_strategy": "ratio",
+    "guidance_scale": 5.0,
+    "rel_start_index": 0.08,
+    "cond_ot_to_vp": false,
+    "control_end_time": 0.1,
+    "num_control_opt_steps": 0,
+    "control_opt_lr": 40,
+    "exp_tag": "default",
+    "resolution": "480P",
+    "model_size": "14B",
+    "model_version_fun": "V1"
+}

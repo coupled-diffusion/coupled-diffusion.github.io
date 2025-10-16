@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Coupled Diffusion Sampling</title>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GR3QBE9MVE');
+</script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="icon" href="./static/favicon.png" />
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <style>
+    @media only screen and (max-width: 2000px) {
+      .column.is-three-fifths {
+        width: 90%; /* Adjust the width as per your requirement */
+        margin: auto; /* Center the div */
+      }
+    }
+    .video-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+  </style>
+
+  <section class="hero" >
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title" style="margin-bottom: 0.2rem;">
+              <small>Coupled Diffusion Sampling</small>
+            </h1>
+            <h2 class="title is-5 publication-title" style="margin-top: 0;">for Training-Free Multi-View Image Editing</h2>
+            
+                <div class="publication-authors">
+                  <span class="author-block">
+                    <a href="https://hadizayer.github.io">Hadi Alzayer</a><sup>1,2</sup>
+                  </span>
+                  <span class="author-block">
+                    <a href="https://cs.stanford.edu/~yzzhang/">Yunzhi Zhang</a><sup>1</sup>
+                  </span>
+                  <span class="author-block">
+                    <a href="...">Chen Geng</a><sup>1</sup>
+                  </span>
+                  <span class="author-block">
+                    <a href="...">Jia-Bin Huang</a><sup>2</sup>
+                  </span>
+
+                  <span class="author-block">
+                    <a href="...">Jiajun Wu</a><sup>1</sup>
+                  </span>
+                </br>
+                <span class="author-block">
+                  <sup>1</sup>Stanford University
+                </span>
+                <span class="author-block">
+                  <sup>2</sup>University of Maryland
+                </span>
+                
+                </div>
+    
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="columns is-centered has-text-centered">
+        <div class="container">
+          <div class="content has-text-justified">
+            <label class="label" style="width: 99%; vertical-jpg: middle;margin: 0; padding: 0;">
+              <video class="zoom" autoplay muted playsinline loop>
+                <source src="./static/videos/applications_teaser.mov" type="video/mp4">
+              </video>
+            </label>
+            <p>TL;DR: We propose a general framework to combine diffusion models. One application is lifting varying 2D editing diffusion models to multi-view by combining the 2D model with a multi-view diffuison model.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <br>
+  
+
+    <section class="hero is-small">
+    <div class="hero-body">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-three-fifths">
+        <div class="container">
+          <h2 class="title is-3">Spatial Editing Results</h2>
+          <div class="content has-text-justified">
+            <center>
+            <p>Here we combine Magic Fixup (2D spatial editing model) and Stable Virtual Camera (multi-view diffusion model) to obtain multi-view spatial editing</p>
+            </center>
+            <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+              <!-- <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Input video </label>
+              
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                  Coarse Edit </label>
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                  Ours </label>
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Liu et al. 2022 </label>
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                 Du et al. 2023 </label>
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                SDEdit </label>
+
+
+              <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Per image </label>
+              
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Image-to-MV </label>
+
+                <label class="label" style="width: 11%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                  GT </label> -->
+                  <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                    Input video </label>
+                  
+                    <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                      Coarse Edit </label>
+                    <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                      Ours </label>
+                    <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                    Liu et al. 2022 </label>
+
+                    <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                    SDEdit </label>
+    
+                    <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                      GT </label>
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/input.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/coarse_edit_matted.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/sdedit.mp4" type="video/mp4">
+        </video>
+      </label>
+
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/gt.mp4" type="video/mp4">
+        </video>
+      </label>
+
+
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/coarse_edit_matted.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/sdedit.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_jeep/reverse_rotation/gt.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/coarse_edit_matted.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/sdedit.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/bare_room_statue/scale/gt.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/coarse_edit_matted.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/sdedit.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/magic_fu/cozy_laptop/output_translate_down/gt.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+
+
+
+
+
+
+            </div>
+          </div>
+          <h2 class="title is-3">Stylization Results</h2>
+          <div class="content has-text-justified">
+            <center>
+            <p>Here we combine Control-Net (2D stylization model) and Stable Virtual Camera (multi-view diffusion model) to obtain multi-view stylization</p>
+            </center>
+            <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+              <label class="label" style="width: 20%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Input video </label>
+                <label class="label" style="width: 20%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                  Ours </label>
+                <label class="label" style="width: 20%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Liu et al. 2022 </label>
+                <label class="label" style="width: 20%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                 Du et al. 2023 </label>
+
+              <label class="label" style="width: 20%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+                Hunyuan3D </label>
+
+
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/balkan/input.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/balkan/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/balkan/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/balkan/poe_mcmc.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+
+
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/balkan/hunyuan.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/jeep/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/jeep/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/jeep/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/jeep/poe_mcmc.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/jeep/hunyuan.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/smith/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/smith/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/smith/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/smith/poe_mcmc.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/smith/hunyuan.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/my_helmet/input.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/my_helmet/ours.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/my_helmet/poe.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/my_helmet/poe_mcmc.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+    
+    
+      <label class="label" style="width: 20%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/stylization/my_helmet/hunyuan.mp4" type="video/mp4">
+        </video>
+      </label>
+    
+
+        </div>
+      </div>
+
+      <h2 class="title is-3">Relighting Results</h2>
+      <h2 class="title is-4">Neural Gaffer Relighting</h2>
+      <div class="content has-text-justified">
+        <center>
+        <p>Here we combine Neural Gaffer (2D relighting model conditioned on Environment Maps) and Stable Virtual Camera (multi-view diffusion model) to obtain multi-view relighting</p>
+        </center>
+        
+
+        <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+          <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+            Input video </label>
+            <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+              Ours </label>
+            <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+            Liu et al. 2022 </label>
+            <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+             Du et al. 2023 </label>
+            <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+            GT NeRF + Neural Gaffer </label>
+      
+          <label class="label" style="width: 16%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+            GT </label>
+      
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/input.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/ours.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/poe.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/poe_mcmc.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/neural_gaffer3d.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/stormtrooper/fireplace/gt.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/input.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/ours.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/poe.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/poe_mcmc.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/neural_gaffer3d.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/starwars_helmet/fireplace/gt.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/input.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/ours.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/poe.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/poe_mcmc.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/neural_gaffer3d.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      
+      <label class="label" style="width: 16%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/neural_gaffer/balkan/fireplace/gt.mp4" type="video/mp4">
+      </video>
+      </label>
+
+
+
+    </div>
+  </div>
+
+
+  <h2 class="title is-4">IC-Light Relighting</h2>
+  <div class="content has-text-justified">
+    <center>
+      <p>Here we combine IC-Light (2D text-conditioned relighting model) and Stable Virtual Camera (multi-view diffusion model) to obtain multi-view text-conditioned relighting</p>
+    </center>
+    
+    <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+      <label class="label" style="width: 24%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        Input video </label>
+        <label class="label" style="width: 24%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+          Ours </label>
+        <label class="label" style="width: 24%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        Liu et al. 2022 </label>
+        <label class="label" style="width: 24%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+         Du et al. 2023 </label>
+
+
+
+<label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+  <source src="./static/ic_light/dragon/studio/input.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+  <source src="./static/ic_light/dragon/studio/ours.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+  <source src="./static/ic_light/dragon/studio/poe.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+  <source src="./static/ic_light/dragon/studio/poe_mcmc.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+  <video class="zoom" autoplay muted playsinline loop>
+    <source src="./static/ic_light/dragon/beach/input.mp4" type="video/mp4">
+  </video>
+  </label>
+  
+  <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+  <video class="zoom" autoplay muted playsinline loop>
+    <source src="./static/ic_light/dragon/beach/ours.mp4" type="video/mp4">
+  </video>
+  </label>
+  
+  <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+  <video class="zoom" autoplay muted playsinline loop>
+    <source src="./static/ic_light/dragon/beach/poe.mp4" type="video/mp4">
+  </video>
+  </label>
+  
+  <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+  <video class="zoom" autoplay muted playsinline loop>
+    <source src="./static/ic_light/dragon/beach/poe_mcmc.mp4" type="video/mp4">
+  </video>
+  </label>
+<!-- 
+  <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+    <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/ic_light/smith/snow/input.mp4" type="video/mp4">
+    </video>
+    </label>
+    
+    <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+    <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/ic_light/smith/snow/ours.mp4" type="video/mp4">
+    </video>
+    </label>
+    
+    <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+    <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/ic_light/smith/snow/poe.mp4" type="video/mp4">
+    </video>
+    </label>
+    
+    <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+    <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/ic_light/smith/snow/poe_mcmc.mp4" type="video/mp4">
+    </video>
+    </label> -->
+
+    <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/ic_light/stormtrooper/snow/input.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/ic_light/stormtrooper/snow/ours.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/ic_light/stormtrooper/snow/poe.mp4" type="video/mp4">
+      </video>
+      </label>
+      
+      <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/ic_light/stormtrooper/snow/poe_mcmc.mp4" type="video/mp4">
+      </video>
+      </label>
+
+      <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/ic_light/stormtrooper/scifi/input.mp4" type="video/mp4">
+        </video>
+        </label>
+        
+        <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/ic_light/stormtrooper/scifi/ours.mp4" type="video/mp4">
+        </video>
+        </label>
+        
+        <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/ic_light/stormtrooper/scifi/poe.mp4" type="video/mp4">
+        </video>
+        </label>
+        
+        <label class="label" style="width: 24%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/ic_light/stormtrooper/scifi/poe_mcmc.mp4" type="video/mp4">
+        </video>
+        </label>
+
+</div>
+</div>
+
+<h2 class="title is-3">How does it work?</h2>
+<div class="content has-text-justified">
+  <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+
+
+<label class="label" style="width: 99%; vertical-align: middle;margin: 0; padding: 0;"><img src="./static/images/overview_website.png"></label>
+<p>Let's illustrate coupled diffusion sampling with text-to-image generation. Normally, when we generate images for two different prompts (e.g. "Japanese Samurai" and "Astronaut on Mars") we would get completely independent samples (Left).
+  When we introduce coupling in the sampling process (effectively nudging the intermediate denoised latents towards each other), we get samples that are spatially aligned, while each image remains faithful to its conditioning prompt (right).
+  When we implement the coupling between a 2D editing model (on each image individually), and a multi-view diffusion model, then we obtain multi-view editing in a training-free manner!
+
+</p>
+
+
+</label>
+
+
+
+
+</div>
+</div>
+
+<h2 class="title is-3">Coupling Text-to-Image Generation</h2>
+<div class="content has-text-justified">
+  <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+
+  <p> By introducing coupling in the text-to-image generation with flux, we can produce pairs of samples that are closely aligned, while each sample is faithful to its conditioning prompt.
+  </p>
+<label class="label" style="width: 99%; vertical-align: middle;margin: 0; padding: 0;"><img src="./static/images/flux_coupling.png"></label>
+
+
+
+</label>
+
+
+
+
+</div>
+</div>
+
+<h2 class="title is-3">Coupling Text-to-Video Generation</h2>
+<div class="content has-text-justified">
+  <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+
+
+<p> We can also perform coupled sampling with text-to-video generation with WAN2.1 video model. Here we show coupled videos samples that illustrate close alignment between the generated videos.
+</p>
+
+<label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+  prompt: "car in the desert..." </label>
+  <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+    prompt: "motorcycle in the desert..." </label>
+<label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+  <video class="zoom" autoplay muted playsinline loop>
+  <source src="./static/coupled_videos/desert_drive_medium/20251014-161839-56fb7076/output_0.001_1.mp4" type="video/mp4">
+  </video>
+  </label>
+
+  <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+    <video class="zoom" autoplay muted playsinline loop>
+    <source src="./static/coupled_videos/desert_drive_medium/20251014-161839-56fb7076/output_0.001_2.mp4" type="video/mp4">
+    </video>
+    </label>
+  
+    <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      prompt: "A man walking with an umbrella through a neon-lit city..." </label>
+      <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        prompt: "A woman running through a neon-lit city..." </label>
+    <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/coupled_videos/city_rain_medium/20251013-173104-6505d5b3/output_0.0015_1.mp4" type="video/mp4">
+      </video>
+      </label>
+    
+      <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/coupled_videos/city_rain_medium/20251013-173104-6505d5b3/output_0.0015_2.mp4" type="video/mp4">
+        </video>
+        </label>
+
+  
+    <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      prompt: "A woman running along a tropical beach..." </label>
+      <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        prompt: "A woman hiking up a snowy mountain ridge..." </label>
+    <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+      <video class="zoom" autoplay muted playsinline loop>
+      <source src="./static/coupled_videos/beach_vs_mountain_hard/20251013-181513-baf502dd/output_0.0015_1.mp4" type="video/mp4">
+      </video>
+      </label>
+    
+      <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/coupled_videos/beach_vs_mountain_hard/20251013-181513-baf502dd/output_0.0015_2.mp4" type="video/mp4">
+        </video>
+        </label>
+      
+      <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        prompt: "A man walking down a busy city street at sunset..." </label>
+        <label class="label" style="width: 49%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+          prompt: "A woman walking down a busy city street at sunset..." </label>
+      <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+        <video class="zoom" autoplay muted playsinline loop>
+        <source src="./static/coupled_videos//city_walk_easy/20251014-191040-9cc1627f/output_0.001_1.mp4" type="video/mp4">
+        </video>
+        </label>
+      
+        <label class="label" style="width: 49%; vertical-jpg: middle;margin: 0; padding: 0;">
+          <video class="zoom" autoplay muted playsinline loop>
+          <source src="./static/coupled_videos//city_walk_easy/20251014-191040-9cc1627f/output_0.001_2.mp4" type="video/mp4">
+          </video>
+          </label>
+
+
+</label>
+
+
+
+
+</div>
+</div>
+      
+<!-- <h2 class="title is-3">Illustration: Effects of Coupling Strength</h2>
+<div class="content has-text-justified">
+  <p>Here we visualize how different coupling strengths affect the output of Stable-Virtual-Camera for spatial editing. We show the original input we would like to edit, and the target GT edit. Note that Stable-Virtual-Camera only sees the input video through the couopling with the 2D model.</p>
+  <div class="field-body" style="display:flex; flex-wrap: wrap; justify-content: space-between; align-items: center; vertical-align: middle;">
+    <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      Input </label>
+
+    <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      Strength of 0.0 </label>
+      <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        Strength of 0.01 </label>
+      <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      Strength of 0.025 </label>
+      <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      Strength of 0.05 </label>
+      <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+      Strength of 0.1 </label>
+
+      <label class="label" style="width: 14%; vertical-align: middle;margin: 0; padding: 0;  text-align: center;">
+        GT </label>
+
+
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/input.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/guidance_comparisons/guidance_0pt0.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/guidance_comparisons/guidance_0pt01.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/guidance_comparisons/guidance_0pt025.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/guidance_comparisons/guidance_0pt05.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/guidance_comparisons/guidance_0pt1.mp4" type="video/mp4">
+</video>
+</label>
+
+<label class="label" style="width: 14%; vertical-jpg: middle;margin: 0; padding: 0;">
+<video class="zoom" autoplay muted playsinline loop>
+<source src="./static/magic_fu/bare_room_jeep/output_rotate_translate/gt.mp4" type="video/mp4">
+</video>
+</label>
+
+
+
+</div>
+</div> -->
+      
+
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered"><b>Stablization from handheld captures</b></h2>
+    </div>
+    <br>
+    <div class="container is-max-desktop">
+      <div class="content" align="center">
+        <video autoplay muted loop playsinline width="80%">
+          <source src="./static/videos/2DCompare.mp4" type="video/mp4">
+        </video>
+       <video id="teaser" autoplay muted playsinline loop>
+          <source src="./static/videos/2DCompare.mp4" type="video/mp4">
+        </video> -->
+        <!-- <div class="content has-text-centered">
+
+        </div>
+      </div>
+    </div>
+    <br>
+  </div> --> 
+
+
+</body>
+</html>
+
+<style>
+	.collapsible {
+		background-color: #eee;
+		color: #444;
+		cursor: pointer;
+		padding: 18px;
+		width: 100%;
+		border: none;
+		text-align: left;
+		outline: none;
+		font-size: 15px;
+	}
+	.active,
+	.collapsible:hover {
+		background-color: #ccc;
+	}
+	.collapsible:after {
+		content: "\02795"; /* + */
+		font-size: 13px;
+		float: right;
+		margin-left: 5px;
+	}
+	.active:after {
+		content: "\2796"; /* - */
+	}
+	#toc {
+		padding: 0 18px;
+		display: none;
+		background-color: #f1f1f1;
+	}
+</style>
+<div style="position: fixed; top: 20px; left: 20px">
+	<button id="show-toc" type="button" class="collapsible">Table of Contents</button>
+	<ul id="toc"></ul>
+</div>
+<script type="text/javascript">
+	const h2s = document.getElementsByTagName("h2");
+	[...h2s].forEach((elm) => {
+		const item = document.createElement("li");
+		const anchor = document.createElement("a");
+		if (!elm.id) elm.id = elm.innerText;
+		anchor.href = `#${elm.id}`;
+		anchor.innerText = elm.innerText;
+		item.appendChild(anchor);
+		toc.appendChild(item);
+	});
+	document.getElementById("show-toc").addEventListener("click", function () {
+		this.classList.toggle("active");
+		const content = this.nextElementSibling;
+		if (content.style.display === "block") {
+			content.style.display = "none";
+		} else {
+			content.style.display = "block";
+		}
+	});
+</script>
