@@ -1,0 +1,6 @@
+'balkan': "a man wearing a black buisness suit",
+'starwars_helmet': "a deep blue and teal starwars helmet",
+'my_helmet': "red ancient helmet",
+'statue': "a marble and jade statue on a white background",
+'jeep': "a rusty red jeep",
+'smith': "a green armored viking iron smith"

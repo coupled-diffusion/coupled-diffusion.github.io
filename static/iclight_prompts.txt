@@ -1,0 +1,11 @@
+
+    'neon': 'neon light, city lighting',
+    'studio': 'white studio lighting',
+    'beach': 'beach sunset lighting',
+    'sea': 'sunset over the sea',
+    'golden': 'golden hour lighting',
+    'snow': 'snowy soft lighting',
+    'sand_dunes': 'sand dunes in the desert',
+    'rocky': 'rocky canyon desert',
+    'night': 'night street lighting',
+    'scifi': 'sci-fi, RGB glowing, cyberpunk lighting',
